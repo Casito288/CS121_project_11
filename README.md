@@ -63,8 +63,8 @@ class Customer {
     +getReport() String
 }
 
-HasMenu <|.. CheckingAccount
-HasMenu <|.. User
+HasMenu <|-- CheckingAccount
+HasMenu <|-- User
 CheckingAccount <|-- SavingsAccount
 User <|-- Customer
 Customer *-- CheckingAccount
