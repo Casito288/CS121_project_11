@@ -2,63 +2,54 @@ import java.io.Serializable;
 import java.util.Scanner;
 
 public abstract class User implements HasMenu, Serializable {
-    private static final long serialVersionUID = 1L;
 
-    // One Scanner is shared by every class that needs keyboard input.
-    // It is static, so it is not included when User objects are serialized.
-    public static final Scanner input = new Scanner(System.in);
+  private static long serialVersionUID = 1L;
+  protected String userName;
+  protected String PIN;
+  protected Scanner input = new Scanner(System.in);
 
-    protected String userName;
-    protected String PIN;
-
-    public User() {
-        this("", "");
-    } // end User
-
-    public User(String userName, String PIN) {
-        this.userName = userName;
-        this.PIN = PIN;
-    } // end User
-
+    // Login by asking for username and PIN
     public boolean login() {
-        System.out.print("User name: ");
-        String enteredName = input.nextLine();
-        System.out.print("PIN: ");
-        String enteredPIN = input.nextLine();
-        return login(enteredName, enteredPIN);
-    } // end login
 
-    public boolean login(String enteredName, String enteredPIN) {
-        return userName != null && PIN != null
-                && userName.equals(enteredName)
-                && PIN.equals(enteredPIN);
-    } // end login
+      System.out.print("Enter username: ");
+      String username = input.nextLine();
 
-    public String getUserName() {
-        return userName;
-    } // end getUserName
+      System.out.print("Enter PIN: ");
+      String pin = input.nextLine();
 
-    public String getPIN() {
-        return PIN;
-    } // end getPIN
+      return login(username, pin);
+  } // end login()
 
-    public void setUserName(String userName) {
-        this.userName = userName;
-    } // end setUserName
+  // Login using provided username and PIN
+  public boolean login(String userName, String PIN) {
+    return this.userName.equals(userName) && this.PIN.equals(PIN);
+  } // end login()
 
-    public void setPIN(String PIN) {
-        this.PIN = PIN;
-    } // end setPIN
+  // Set username
+  public void setUserName(String userName) {
+    this.userName = userName;
+  } // end setUserName()
 
-    @Override
-    public String menu() {
-        return "";
-    } // end menu
+  // Get username
+  public String getUserName() {
+    return userName;
+  } // end getUserName()
 
-    @Override
-    public void start() {
-        // The base User class does not have its own menu.
-    } // end start
+  // Set PIN
+  public void setPIN(String PIN) {
+    this.PIN = PIN;
+  } // end setPIN
 
-    public abstract String getReport();
+  // Get PIN
+  public String getPIN() {
+    return PIN;
+  } // end getPIN()
+
+  // Abstract method for reports
+  public abstract String getReport();
+
+  // Abstract menu methods inherited from HasMenu
+  public abstract String menu();
+  public abstract void start();
 } // end User class
+

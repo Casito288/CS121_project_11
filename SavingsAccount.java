@@ -1,37 +1,47 @@
 public class SavingsAccount extends CheckingAccount {
-    private static final long serialVersionUID = 1L;
-    private double interestRate;
 
-    public SavingsAccount() {
-        this(0.0, 0.05);
-    } // end SavingsAccount
+  private static long serialVersionUID = 1L;
+  private double interestRate;
 
-    public SavingsAccount(double balance) {
-        this(balance, 0.05);
-    } // end SavinsAccount
+  // Default constructor
+  public SavingsAccount() {
+    super();
+    interestRate = 0.01;
+  } // end SavingsAccount() contructor
 
-    public SavingsAccount(double balance, double interestRate) {
-        super(balance);
-        this.interestRate = 0.05;
-        setInterestRate(interestRate);
-    } // end SavingsAccount
+  // Constructor with balance and interest rate
+  public SavingsAccount(double balance, double interestRate) {
+    super(balance);
+    this.interestRate = interestRate;
+  } // end SavingsAccount() constructor
 
-    public double getInterestRate() {
-        return interestRate;
-    } // end getInterestRate
+  // Main method for testing
+  public static void main(String[] args) {
+    SavingsAccount account = new SavingsAccount(1000.00, 0.05);
+    System.out.println("Starting balance: " + account.getBalanceString());
+    account.calcInterest();
+    System.out.println("Balance after interest: " + account.getBalanceString());
+  } // end main()s
 
-    public void setInterestRate(double interestRate) {
-        if (interestRate >= 0.0) {
-            this.interestRate = interestRate;
-        } else {
-            System.out.println("Interest rate cannot be negative.");
-        } // end if else
-    } // end setInterestRate
+  // Calculate and add interest
+  public void calcInterest() {
+    double interest = getBalance() * interestRate;
+    setBalance(getBalance() + interest);
+    System.out.println("Interest added: " +  String.format("$%,.2f", interest));
+  } // end calcInterest()
 
-    public void calcInterest() {
-        double interest = getBalance() * interestRate;
-        setBalance(getBalance() + interest);
-        System.out.println("Interest added: " + String.format("$%,.2f", interest));
-        System.out.println("New savings balance: " + getBalanceString());
-    } // end calcInterest
-} // end SavingsAccount
+  // Set interest rate
+  public void setInterestRate(double interestRate) {
+    if (interestRate >= 0) {
+      this.interestRate = interestRate;
+    } else {
+      System.out.println("Interest rate cannot be negative.");
+    } // end if else statement
+  } // end setInterestRate()
+
+  // Get interest rate
+  public double getInterestRate() {
+    return interestRate;
+  } // end getInterestRate()
+} // end SavingsAccount class
+
