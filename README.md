@@ -1,66 +1,58 @@
 # CS121 Project 10 'Bank on it part 1'
 
-## mermaid live diagram
+## UML diagram
 ```
 classDiagram
 
 class HasMenu {
-    + menu(): String
-    + start(): void
+    <<interface>>
+    +menu() String
+    +start() void
 }
 
-class CheckingAccount{
-    - balance: double
-    + CheckingAccount()
-    + CheckingAccount(balance)
-    + main(): void
-    + menu(): String
-    + start(): String
-    + getBalance(): double
-    + setBalance(balance): void
-    + checkBalance(): void
-    + getDouble(): double
-    + makeDeposit(): void
-    + mkaeWithdrawal(): void
+class CheckingAccount {
+    #balance: double
+    +CheckingAccount()
+    +CheckingAccount(balance)
+    +main() void$
+    +menu() String
+    +start() void
+    +getBalance() double
+    +getBalanceString() String
+    +setBalance(balance) void
+    +checkBalance() void
+    -getDouble() double
+    +makeDeposit() void
+    +makeWithdrawal() void
 }
 
-class User{
-    // abstract class
-    - userName: String
-    - PIN: String
-    + login: boolean
-    + login(userName): void
-    + getUserName(): String
-    + setPIN(PIN): void
-    + getPIN(): String
-    + getReport(): (abstract) String
+class User {
+    <<abstract>>
+    #userName: String
+    #PIN: String
+    +login() boolean
+    +login(userName, PIN) boolean
+    +setUserName(userName) void
+    +getUserName() String
+    +setPIN(PIN) void
+    +getPIN() String
+    +getReport() String*
+    +menu() String*
+    +start() void*
 }
 
-class SavingsAccount{
-    - interestRate: double
-    + main(*)
-    + clacInterest: void
-    + setInterestRate: void
-    + getInterestRate: void
+class SavingsAccount {
+    -interestRate: double
+    +SavingsAccount()
+    +SavingsAccount(balance, interestRate)
+    +main() void$
+    +calcInterest() void
+    +setInterestRate(interestRate) void
+    +getInterestRate() double
 }
 
-class Customer{
-    - checking: CheckingAccount
-    - savings: SavingsAccount
-    + main(): void
-    + Customer()
-    + start(): void
-    + menu(): String
-    + changePIN(): void
-    + getReport(): String
-}
-
-CheckingAccount --> HasMenu
-User --> HasMenu
-Customer --> User
-SavingsAccount --> CheckingAccount
+class Customer {
 ```
-
 
 ## HasMenu{}
 ```
