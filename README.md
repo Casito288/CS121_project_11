@@ -52,6 +52,23 @@ class SavingsAccount {
 }
 
 class Customer {
+-checking: CheckingAccount
+    -savings: SavingsAccount
+    +Customer()
+    +Customer(userName, PIN)
+    +main() void$
+    +menu() String
+    +start() void
+    +changePin() void
+    +getReport() String
+}
+
+HasMenu <|.. CheckingAccount
+HasMenu <|.. User
+CheckingAccount <|-- SavingsAccount
+User <|-- Customer
+Customer *-- CheckingAccount
+Customer *-- SavingsAccount
 ```
 
 ## HasMenu{}
