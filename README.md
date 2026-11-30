@@ -1,7 +1,7 @@
 # CS121 Project 10 'Bank on it part 1'
 
 ## UML diagram
-```
+```mermaid
 classDiagram
 
 class HasMenu {
